@@ -47,7 +47,7 @@ function checkVersion {
  do
    actual="$(echo "${doc}" | yq "${query}")"
    # sometimes the value might be for an image+tag
-   # e.g: gcr.io/kubebuilder/kube-rbac-proxy:v0.14.4,
+   # e.g: registry.k8s.io/kubebuilder/kube-rbac-proxy:v0.14.4,
    # in which case we only want the image's version/tag.
    maybe_tag="$(echo "${actual}" | awk -F: '/.+:.+/{print $NF}')"
    [ -n "${maybe_tag}" ] && actual="${maybe_tag}"
